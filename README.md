@@ -64,3 +64,11 @@ Fractions are fixed constants in the reductions. No numerical promise width, opt
 Proofs, programs and text were produced with heavy use of AI systems. An independent AI review re-derived the proofs and wrote separate checks. A second AI review re-derived and tested the exchange in Section 7. No human expert or journal has reviewed this work.
 
 The PDF was built from the supplied source with pdfLaTeX and Latin Modern. Code is under MIT and text under CC BY 4.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
+
+## Lean 4.19.0
+
+No NP-hardness statement, no polynomial running time and no row of the classification table is proved in Lean. The Lean proofs cover the §4 house incidence reduction in both directions given a conflict graph, exact quota arithmetic, and the §5 factor-two rounding inequality with tight examples in all three models. They use arbitrary finite rational lotteries and integer units for voter weights. The LP, the existence guarantees and the marriage and roommate hardness gadgets are also outside.
+
+Run `sh check.sh` with the pinned toolchain. Only core and Std are needed. See [STATUS.md](STATUS.md) for the statements and limits.
+
+The Lean files were read and rebuilt in a separate AI review. No human expert has reviewed them.
