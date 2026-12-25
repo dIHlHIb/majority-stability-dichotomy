@@ -1,0 +1,268 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,xcolor}
+\usepackage[margin=1in,top=1.01in,bottom=1.00in,headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed fractions in k-stable matchings},pdfauthor={dIHlHIb}}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{006C65}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{accent}\small #1\par}}
+\newcommand{\chap}[2]{\newpage\tagline{#1}\vspace{1pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{accent}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\eqn}[1]{\par{\centering$\displaystyle #1$\par}}
+\newcommand{\refitem}[2]{\par\hangindent=1.7em\makebox[1.7em][l]{[#1]}#2}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{ink}Fixed fractions in $k$-stable matchings\hfil dIHlHIb}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{accent}Research draft\hfil\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\begin{document}
+\thispagestyle{plain}
+\tagline{MATCHING THEORY \quad / \quad RESEARCH DRAFT}
+{\sffamily\bfseries\color{ink}\huge Fixed fractions in $k$-stable matchings\par}
+{\sffamily dIHlHIb \quad 25 December 2026\par}
+\sub{What was known}
+Thakur [1] studied majority stability. Aziz, Cs\'aji and Cseh [2] (ACC) studied arbitrary quotas. They gave polynomial verification and constant-quota algorithms, hardness below unanimity in houses and below the two limits in the table, a majority guarantee in marriage and a five-sixths guarantee in roommates. ACC, Section 7 asks about small growing quotas and conjectures tractability starting at two thirds in roommates.
+
+Two earlier drafts [3,4] give the sharp roommates guarantee and a one-voter hardness gap at equality. Here we prove a linear gap there, at exact half in marriage and throughout the hard ranges. We also give a common approximation algorithm, a conditional quota boundary for strict houses and a separate result for scarce two-tier houses.
+
+\sub{1 \quad The decision and its thresholds}
+There are $n\ge1$ voters. Each has a weak order over acceptable partners, all strictly above remaining single. In houses only the people vote, and partners are objects. In marriage the voters form two sides and pair across them. In roommates any two distinct voters can pair. Both matchings may be partial and use only mutually acceptable edges. Write
+\eqn{g(N,M)=|\{i:N(i)\succ_i M(i)\}|,\qquad b=\min_M\max_N g(N,M).}
+Only gains count. A challenge $N$ may reassign anyone. A $k$-stable incumbent exists iff $b<k$. For fixed rational $c=p/q\in(0,1]$ use $k=\lceil pn/q\rceil$, equivalently test $qb<pn$. A strict majority requires $\lfloor n/2\rfloor+1$ votes. At even $n$ the half quota requires one fewer.
+
+\lead{Theorem 1.} In each hard entry there is a constant $\delta>0$ for which distinguishing $b\le(c-\delta)n$ from $b\ge cn$ is NP-hard, even with strict complete lists, integral $cn$ and balanced marriage sides. The classification includes ties and omissions.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\hline
+\textbf{Model}&\textbf{NP-complete}&\textbf{Always yes}\\ \hline
+Houses & $0<c<1$ & $c=1$\\
+Marriage & $0<c\le1/2$ & $1/2<c\le1$\\
+Roommates & $0<c\le2/3$ & $2/3<c\le1$\\ \hline
+\end{tabular*}
+\end{center}
+Weight each edge by the number of endpoints gaining against $M$. Maximum weight matching gives the largest challenge, proving membership in NP [2]. In houses a top assignment to one voter suffices at unanimity, with the edgeless case immediate. In marriage break ties and use deferred acceptance. No edge improves both ends, so gains are bounded by the smaller side. In roommates [3] gives $\lfloor2n/3\rfloor$ (see Section 8). Thus exact half in odd marriage and exact two thirds off multiples of three in roommates are automatically yes.
+
+\lead{Sharpness [2,3].} For roommates at $n=1,2$ the worst optimum is zero. Otherwise take disjoint triangles, adding a spare voter for residue one or replacing one triangle and two spares by a five-cycle for residue two. These attain $\lfloor2n/3\rfloor$. Rank successor then predecessor above outsiders. Each triangle forces two by taking the edge following an incumbent cycle edge, or any edge if none. On a five-cycle with two such edges label them $01,23$. Then $12,34$ improve $1,3,4$. With only $01$ they improve four, as do two disjoint cycle edges if there were none. These internal challenges combine across groups.
+
+\chap{2 \quad MARRIAGE}{Testing a formula at exactly half}
+\lead{Gap input.} Throughout the reductions let $m$ count clauses. By [5, Section 2.1, Proposition 2], for some fixed rational $0<\epsilon<1$ it is NP-hard to distinguish satisfiable formulas from those with at least $\epsilon m$ false clauses under every assignment. There are three distinct variables per clause and five occurrences per variable. A smaller rational gap suffices. Disjoint repetition lets us assume sufficiently large $m$.
+
+\sub{Switches and links}
+Make a variable $P$ for each original variable. For each negative occurrence introduce a private $Q$, substitute the positive literal $Q$, and add $(\neg P\vee\neg Q)$. Satisfying assignments extend by $Q=\neg P$. Each originally false clause either remains false or has its own violated added clause, so the absolute failure bound survives. Color the $Q$'s by position 1 to 3 and greedily color co-occurring $P$'s differently with colors 4 through 14. Their graph has degree at most ten. Order each positive clause by increasing color, each negative clause as $P,Q$.
+
+Give each variable a directed cycle of consecutive six-vertex segments, numbered locally $0,\ldots,5$. Even positions are left, odd right. Use a different segment per test of the same sign. Opposite signs may share one. Use the minimum needed, hence one for each $Q$. The cycles have $2d$ vertices in total, $d\le18m$. Add $\ell$ prescribed pairs $s_it_i$, left and right respectively. The population is $2(d+\ell)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\hline
+Test & Right entry & Left exit & Active end of every clause link\\ \hline
+Positive & 1 & 0 & left\\
+Negative & 3 & 4 & right\\ \hline
+\end{tabular}
+\end{center}
+Link every $s_i$ to the first entry of each clause, each exit to the next entry of that clause and its last exit to every $t_i$. Cycle vertices rank successor, active links, predecessor, then everyone else on the other side. Terminals rank active links, prescribed mate, then the rest. Passive links are in the last group. Order each group strictly.
+
+\sub{Pure states}
+Use prescribed pairs and one of the two alternating perfect cycle matchings per variable. A variable is false if left vertices hold predecessors, true if right vertices do. On every edge at most one endpoint gains. The scoring edges are precisely the complementary cycle matching $J$ and links whose active end is a terminal or holds a predecessor.
+
+A score above $d=|J|$ exists iff this graph has a $J$-augmenting path. Its only possible ends are some $s_i,t_j$. Follow links from left to right and $J$ backwards. Entry 1 returns to 0 for false and 2 for true. Entry 3 returns to 4 for true and 2 for false. Position 2 has no exit. Thus a path must follow one failed clause, and every failed clause supplies a path since each required active end then gains. Opposite tests sharing a segment cannot switch paths. Distinct failed clauses have disjoint successful test pairs, so up to $\ell$ can augment simultaneously using distinct terminals. A satisfying assignment gives maximum score exactly $d$.
+
+\lead{Small example.} For the unit clause $\neg x$ the two switches have tests $Q$ and $(\neg P\vee\neg Q)$. The assignment $P=0,Q=1$ blocks both paths. Adding the unit $x$ requires no extra segment, since the new positive test shares the negative segment of $P$. Now every assignment opens a path. With one terminal pair both instances have 14 voters. The next argument shows why changing the incumbent away from a pure state cannot save the second instance.
+
+\chap{2 \quad MARRIAGE \enspace / \enspace CONTINUED}{Arbitrary incumbents and a linear gap}
+Suppose $h$ prescribed pairs are missing in $M$. Set aside intact ones. On the remaining $2(d+h)$ vertices call a voter protected if it holds a successor or an active link. An edge protects at most one end. Write $d+h-z$ for the number protected. Thus $2z$ counts singles plus twice the number of edges protecting neither end. Call those $2z$ vertices exceptional.
+
+\lead{Baseline.} All $d+h+z$ unprotected voters here can gain together. Restore missing prescribed pairs. In a cycle with no internal cycle edge of $M$, use either parity. Otherwise consider the path from the head of one incumbent cycle edge to the tail of the next in cyclic order, including the wraparound. Use its first, third and subsequent odd-numbered edges. These paths are disjoint. The initial vertex gets its successor, internal vertices get a cycle neighbor, and only the already protected last vertex can be missed. This gives all stated gains. On a pure cycle it uses $J$.
+
+Call a cycle dirty if its cycle edges in $M$ do not cover it. Direct selected links between cycles from active to passive. Positive links increase in color, as do negative links going from $Q$ to $P$. Outdegree is at most five. Only dirty cycles are incident. Every dirty cycle is reachable from a source in this acyclic graph, counting isolated dirty cycles as sources.
+
+\lead{Sources.} At most $2z+2h$ sources meet the exceptional vertices above or are paired to missing-pair terminals. In every other source the vertices off incumbent cycle edges all use outgoing links. Both sides must occur by balance. At $P$ every active right link goes to a terminal, so this must be a $Q$. Only 0 and 3 can use outgoing links there. The other edges of $M$ there are $12,45$. The baseline takes $23,50$, leaving 4 unused. An intact $t_i$ strictly gains with 4 since $Q$ ends its negative clause. Different such sources can use distinct intact terminals.
+
+For $\ell=1$ a shortfall from $d+1$ forces $h=z=0$. Any dirty source gives the extra gain. Without one the state is pure, so unsatisfiability gives an augmentation. This exact reduction only needs an ordering of the $P$'s and all $Q$'s earlier, independent of occurrence bounds.
+
+\sub{Amplification}
+Take $K=\sum_{j=0}^{13}5^j$ and $\ell=\lfloor\epsilon m/(16K)\rfloor\ge1$. Suppose a challenge of score at least $d+\ell$ is impossible. Then $h+z<\ell$ and fewer than $\ell-h$ sources of the last kind exist. There are fewer than $3\ell$ sources in all. Paths have at most 13 arcs, so fewer than $3\ell K$ cycles are dirty.
+
+Keep the pure cycles' values and set the rest arbitrarily. Each dirty cycle touches at most five transformed clauses. In the high-failure case at least $\epsilon m-15\ell K\ge\ell$ failed clauses avoid all dirty cycles. Use $\ell-h$ of their paths on the clean part of the baseline with intact terminals. This reaches the target, a contradiction. Hence $b=d+\ell$ by the marriage bound. In the satisfiable case the baseline and pure witness give $b=d$. Since $d=O(m)$ and $\ell=\Theta(m)$, the difference is linear in $n$.
+
+\sub{Where the endpoint matters}
+ACC Table 3 lists hardness through both two-sided endpoints. ACC Theorem 6.4(2,3) states strict ranges. Adding disjoint components of value exactly $a$ times their size preserves the slack $an-b$, so such padding alone cannot convert positive slack into zero. Theorem 6.3's majority argument guarantees $b\le n/2$ in marriage. The two-by-two example in Section 5 rules out a universal strict inequality. ACC Theorem 6.8 also states hardness through half for dichotomous marriage. Its four-vertex path has value two in isolation. Our proof for strict lists uses more tiers and leaves that restricted equality question separate.
+
+\chap{3 \quad ROOMMATES}{A linear gap at two thirds}
+Start with the gap input on $v$ variables, omitting unused variables. Use $\ell\ge1$ groups. Form $t=2m+2v+6\ell$ directed triangles on $n=3t$ voters. Indices run cyclically from 0 to 2. Everyone ranks their successor first. The predecessor is next except for the insertions below. A block lists a triangle in index order. Append all unspecified partners last in any strict order. We will prove
+\eqn{ b=2t-\ell\ \text{in the satisfiable case},\qquad b=2t\ \text{in the high-failure case}, }
+where $\ell=\lfloor\epsilon m/20\rfloor$ on sufficiently large inputs. Thus $\ell=\Theta(n)$.
+
+\sub{Lists}
+\lead{Supply triangles.} Use $D_i$ per clause, $V,W$ per variable and $P,Q,R$ per group. After the predecessor each $V$ voter lists every $R$ block, then its own $W$, before any clause voter. At $(D_i)_j$ rank position $j$ of clause triangle $C_i$ first among outsiders. In each group $P_0,Q_0,R_0$ rank $x_0,x_1,x_2$, respectively, first among outsiders.
+
+\lead{Demand triangles.} Each $C_i$ position represents its literal. For that variable put $L=(V_1,V_0)$ for a positive literal and $L=(V_2)$ for a negative one. Insert between successor and predecessor
+\eqn{D_i,\ L\quad\text{at positions 0 and 1},\qquad L,\ D_i\quad\text{at position 2}.}
+Each group has three more demands $F_j$ ordered $z_j,p_j,x_j$ cyclically. All three members insert the following between successor and predecessor, using their own group's supplies except for the common clause blocks.
+\eqn{P,\ Q,\ D_1,\ldots,D_m,\ R_0.}
+At $z_j$ insert $z_{j+1},z_{j-1}$ just before this sequence and still below the successor.
+
+\sub{The cost of a second gain}
+One internal edge per triangle protects one first choice per triangle, so $b\le2t$. For a satisfying assignment choose the following perfect incumbent.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item In $V$ pair $V_0$ for false or $V_2$ for true with its successor. Give the third member $W_0$, then pair $W_1W_2$.
+\item In $C_i$ choose a true position $b'$ with predecessor $a$ and successor $c'$. Pair $ab'$, give $c'$ its same-index member of $D_i$, and pair the remaining two members of $D_i$.
+\item Pair every $z_jp_j$. Give $x_0,x_1,x_2$ the partners $P_0,Q_0,R_0$ respectively. Pair the remaining two members in each of those supplies.
+\end{itemize}
+For two gains in $C_i$, voter $b'$ needs $D_i$ or $L$, since $c'$ prefers its current partner to $b'$. Likewise for two in $F_j$, voter $p_j$ needs $P,Q$, some $D_i$ or $R_0$. Charge each such demand to this distinct supply partner. At most $m+2\ell$ charges hit protected first choices, one per $D_i,P,Q$. The true literal excludes the protected $V$ member and $R_0$ is unprotected.
+
+Every other charge forfeits that partner's gain. A predecessor holder in a supply needs its successor. The third member of $D_i,P,Q,R$ already has its best outsider, and the third of $V$ prefers its reserve partner to all clause partners. Thus among $m+3\ell$ demands at least $\ell$ either fall short or cost distinct supply gains. The score is at most $2t-\ell$.
+
+\chap{3 \quad ROOMMATES \enspace / \enspace CONTINUED}{Challenges against every incumbent}
+Call a triangle split if the incumbent uses no internal edge. Otherwise label it $a,b',c'$ in cyclic order with $ab'$ used. On each unsplit supply reserve $b'c'$ in the challenge for two gains, leaving $a$ as helper. On a split supply any two members gain together. Choose the remaining helper freely, using index 0 for split $D_i,P,Q$.
+
+Each demand can score one internally by giving someone a missing successor. It can \emph{use} a helper if $b'$ in an unsplit demand, or any member in a split one, gains with it. Match that voter to the helper and pair the remaining two. In the first case $c'$ now gets $a$, and in the second the tail of the internal edge gets its successor. This gives two gains.
+
+\sub{Group lemma from [4]}
+With helpers $u,w$ from $P,Q$ the nine $F$ voters can score five, or six with any extra $D$ vertex $d$. At most one holds a $P$ partner at least as good as $u$. An unsplit $P$ has at most one external partner, and a split $P$ releases its commonly best member. Likewise for $Q,w$. A split $F$ can use $u$ by considering $p,x$. An unsplit $F$ can use any of $u,w,d$.
+
+If all three are split, two $z$'s gain together. If two were paired, one prefers the third and the third reciprocates. Otherwise any two work. Use both corresponding $px$ edges, improving both $p$'s, and give the remaining triangle $u$ for six gains.
+
+Otherwise give an unsplit $F_k$ the helper $w$, another $u$ and the last one internal gain. With $d$, give it to $F_k$ and assign $u,w$ to the others if either can use $w$. If neither can, both are split. All six hold partners at least as good as $w$. At most three hold $P$ partners, one a qualifying $Q$ partner and two another $z$. All counts are tight. The two $z$'s must be paired together since they cannot both hold $z_k$. Neither $p_k$ nor $x_k$ can hold a $P$ or qualifying $Q$ partner, so either lacking its successor improves with $w$.
+
+One paired $z$ prefers $z_k$. Give it $z_k$ and use its own $px$ edge. The other split triangle takes $u$. If $z_kp_k$ was used, give $x_k$ the helper $w$ and $p_k$ the helper $d$. If $p_kx_k$ or $x_kz_k$ was used, give $w$ to $x_k$ or $p_k$ respectively. In these last cases $z_k$ gains too, having held neither a successor nor a different $z$. This proves the lemma.
+
+\sub{Recovering the missing votes}
+Every clause can use its $D_i$ helper. If split, positions 0 and 1 rank $D_i$ after their missing successors and at most one holds a qualifying member. Thus supplies, clauses and groups give $2(m+2v+3\ell)+2m+5\ell=2t-\ell$.
+
+Mark variables whose $V$ is split with a member holding a clause partner. Choose such a member as helper. With at least $\ell$ marks, match $\ell$ of these unused helpers to distinct unused $R$ helpers for $\ell$ extra gains since every $R$ outranks clause partners. Otherwise choose any remaining helpers and read $V$ indices 0,1 as false and 2 as true. At most $5(\ell-1)$ clauses meet marks. Greedily select $\ell$ unmarked false clauses in the high-failure case, deleting at most 15 per step to avoid shared variables.
+
+Each selected clause can use a variable helper in $L$ at $b'$ if unsplit, or at position 2 if split. In the unsplit case $L$ beats the held predecessor. At split position 2 it follows the missing successor. A split unmarked $V$ holds no clause partner. With unsplit helper $V_j$ only $V_{j-1}$ could be external, outside $L$ for $j=0,2$ and behind $V_1$ for $j=1$. Send the freed $D_i$ helpers one per group for six each. This reaches $2t$. For $\ell=1$ ordinary unsatisfiability suffices in this argument.
+
+The roommates upper bound is from [3]. The predecessor reduction [4] has $t'=2m+v+6$ triangles and separates $2t'-1$ from $2t'$. It only needs to exclude full score. Our reduction uses reserves, specified outsider rankings and multiple groups to charge losses even below full score. It does not assert the same freedom of tail order for these extra ranks.
+
+\chap{4 \quad SETTING THE FRACTION}{Padding and house allocation}
+\lead{Two-sided padding.} In either endpoint construction write $B$ for the high value, $n_0$ for the population. For $c=p/q$ below that limit take $2p$ copies, then pad to $2qB$ voters with mutual-first pairs. The difference is nonnegative and even. Put outside partners last, respecting sides in marriage. Projecting any incumbent into the copies leaves a valid internal incumbent in each. Internal gains against these projections still count against the original incumbent. Conversely, combining perfect low witnesses makes outside edges useless. The high value $2pB$ equals $cn$ and is attained by the endpoint upper bounds on each copy using perfect witnesses (pair any remaining singles). The low case gives $b\le cn-2p\ell$. This preserves a linear difference.
+
+\sub{A packing identity}
+For a simple graph on $v$ vertices with $e$ edges, use an object per vertex and per edge. One voter per vertex wants only its vertex object. Two voters per edge want only its edge object. For every incidence add a voter ranking its edge object first and vertex object second. This specializes the set construction of ACC, Theorems 5.4 and 5.8. For independence number $\alpha$,
+\eqn{n_0=v+4e,\qquad b=v+e-\alpha.}
+Each edge object can go in a challenge to a dedicated voter lacking it. Every vertex object with a strict admirer can simultaneously go to one, since those admirer sets are disjoint across vertices and separate from dedicated edge voters. A vertex object with no admirer must go to its dedicated voter, and every incidence at that vertex must hold its edge object. Such vertices are independent. Conversely award all vertex objects to dedicated voters, satisfy all incidences at an independent set, and give remaining edge objects to dedicated voters. Only edge objects and unselected vertex objects can attract gains.
+
+Use the literal occurrence graph [6]. Join occurrences within a clause and opposite occurrences of a variable. Independent sets choose consistent occurrences in distinct clauses, and any assignment can select one true occurrence per satisfied clause. Thus $\alpha$ equals the maximum number of satisfiable clauses. Here $v=3m$ and degrees are at most six. The low value is $B=v+e-m$ and the high value is at least $B+\epsilon m$.
+
+\sub{Exact arithmetic}
+For $c=p/q<1$ take $j=q+1$. Add $x$ disjoint groups of $j$ voters ranking their own $j$ objects identically, and $y$ private voter-object pairs. Each group costs $j-1$. Complete a partial assignment, then shift all but the top holder up one place. Giving a top choice also proves the upper bound. Disjoint optima add, so the quota minus the low value is
+\eqn{cn_0-B-(j-1-cj)x+cy.}
+The coefficient $j-1-cj$ is positive. At $y=0$ take the least $x\ge0$ bringing this expression to at most $\epsilon m/2$, then the least $y\ge0$ bringing it to at least $\epsilon m/2$. Increase $y$ by less than $q$ to make $q\mid n$. The slack is $\epsilon m/2+O(1)$ and $n=O(m)$ for fixed $p,q$.
+
+Give each voter a new private fallback after all listed objects and before all remaining ones [2, Theorem 5.7]. Assign otherwise single voters their fallbacks. No added edge improves this incumbent, and projection preserves original gains against any incumbent. This proves Theorem 1. A uniform $o(n)$ additive error or a polynomial approximation scheme with sufficiently small fixed error would separate the two cases, unless $\mathrm P=\mathrm{NP}$.
+
+\chap{5 \quad ALGORITHMS}{Rounding a lottery and searching small covers}
+\lead{Theorem 2.} In all three models a deterministic polynomial algorithm returns a matching with worst score at most $2v\le2b$, even for nonnegative rational voter weights. Here $v$ is the minimum worst expected score when a challenger sees the incumbent's distribution before fixing its own matching. The relaxation has gap two.
+
+Use the weighted sum of gains throughout this proof. Optimize over edge marginals $x$ of a random matching $X$, minimizing $z$ subject to
+\eqn{x\in\operatorname{conv}\{\mathbf{1}_M:M\text{ a matching}\},\qquad
+  \mathrm{E}\, g(N,X)\le z\quad\text{for every matching }N.}
+Single probabilities are one minus incident mass. For each possible edge sum over voting ends the weight times the probability of a strictly worse assignment in $X$. These edge values are affine in $x$. Maximum weight matching separates the challenge constraints. The matching polytope admits polynomial separation by optimization [7,8]. With polynomial encoding lengths and $0\le z\le$ total voter weight, rational ellipsoid optimization yields optimal marginals in polynomial time. Write $v$ for the optimum. A pure optimum shows $v\le b$.
+
+Choose a pure $M$ minimizing $\mathrm{E}\,g(X,M)$. Start with everyone single and assign each edge its savings in this expectation at its endpoints. These too depend only on the marginals. Maximize total savings by weighted matching. For an independent copy $Y$ of $X$, conditioning on each realization of $X$ as challenger gives $\mathrm{E}_Y g(X,Y)\le v$. Hence the minimum over pure $M$ is at most this average. Transitivity at each voter gives
+\eqn{g(N,M)\le\mathrm{E}\,g(N,X)+\mathrm{E}\,g(X,M)\le 2v.}
+Indeed $N$ beating $M$ implies $N$ beats $X$ or $X$ beats $M$ at that voter. No decomposition is required. The bound includes $b=0$.
+
+\lead{Sharpness.} Two voters with identical rankings of two houses have $b=1$. In a two-by-two marriage let each side agree internally on a ranking of the other side. Each perfect assignment loses two votes to the other, so $b=2$. Append same-side partners last for roommates, again giving $b=2$. In each case projection onto original edges and extension to a perfect assignment weakly improves every voter. Against either perfect choice the uniform lottery on the two original assignments scores $b/2$ in either role. By extension, arbitrary challengers do no better and arbitrary incumbents do no better. Thus $v=b/2$.
+
+\sub{Theorem 3. Strict house lists}
+With omissions allowed, the decision takes $25^{k-1}$ times a polynomial in input length. Set $K=k-1$. By bipartite matching duality, a successful assignment has its improving edges covered by voters $A$ and objects $X$ with $|A|+|X|\le K$. Outside $A$ each voter must get at least its favorite outside $X$, or may stay single if none exists.
+
+Start with empty sets. Additionally record voters $B$ promised one of a specified subset of $X$ each. Reject if over budget or if these promises have no injection, tested by matching. Look outside $A\cup B$ for two voters sharing a favorite real object $j$ outside $X$. If none exist, implement the injection, give voters outside $A\cup B$ their distinct outside favorites when available, and leave the rest single. Recorded options beat the outside favorite, which can only worsen.
+
+Otherwise branch on adding $j$ to $X$, either voter to $A$, or either voter to $B$ with all options above $j$, already in $X$. A target cover omitting $j$ and both voters requires one of them to get strictly better than $j$, so some branch preserves any extending solution. Since $|B|\le |X|$ at surviving nodes, depth is at most $2K$ before final rejections. Five branches suffice.
+
+\chap{6 \quad SMALL GROWING QUOTAS}{The logarithmic boundary under ETH}
+\lead{Theorem 4.} Let $f(n)$ be positive integer valued and computable in time polynomial in $n$. If $f(n)=o(n)$ and $f(n)/\log n\to\infty$, then under the Exponential Time Hypothesis (ETH) no polynomial algorithm decides existence at $k=f(n)$ in any of the three models, even on strict complete lists. Theorem 3 gives polynomial time for $k=O(\log n)$ in strict houses. No monotonicity of $f$ is assumed. ACC Section 4 covers constant quotas in all three models and Remarks 5.10 and 6.9 discuss polynomial growth.
+
+\sub{Starting with linear size}
+By sparsification [9], ETH precludes $2^{o(m)}$ time for 3-SAT on $m$ clauses. Remove tautologies and repeated literals, handling empty clauses and trivial cases directly. Give occurrences separate copies of each variable. Where there are at least two, add cyclic implications from each copy to the next. These force equality. Convert a two-literal clause to two triples by adding a fresh variable with both signs. For a unit use two fresh variables with all four sign patterns. The resulting formula has $m'=O(m)$ triples on distinct variables with bounded occurrences. Satisfiability is unchanged.
+
+In marriage use Section 2 with one terminal pair and quota $K=d+1$. Its exact proof works with any total order putting all $Q$'s first. In roommates use the same reduction with same-side partners last. Projecting retains every old gain, and the satisfiable witness is perfect. For houses use Section 4 before fraction padding, complete with fallbacks, and take $K=v+e-m'+1$. Bounded occurrences keep the graph linear. Thus in each case $n_0,K=O(m)$ and $b<K$ exactly for satisfiable formulas. Full lists have polynomial length.
+
+\sub{Increasing the quota by exactly one}
+In marriage let both left voters rank right voter 0 first. Right voters 0 and 1 prefer left voters 0 and 1 respectively. The diagonal gives three first choices and no incumbent can give four. Hence $b=1$. This remains true for roommates after appending same-side partners. For houses take two voters ranking two objects identically. Use neutral mutual-first pairs or private house voters for remaining space.
+
+With cross-block entries last, values add by projection and by combining incumbents serving every voter. Such optimal incumbents exist since partial matchings in these balanced complete blocks extend, as do house assignments with enough objects. The base marriage instance also admits a perfect optimum after conversion to roommates.
+
+\sub{Finding the size even when the quota jumps}
+Scan even $n\ge 2n_0$ until both
+\eqn{ f(n)\ge K,\qquad 4(f(n)-K)\le n-n_0.}
+Add $f(n)-K$ unit blocks and fill to $n$ neutrally. The two-sided base sizes are even. Houses allow single neutral voters. The resulting condition $b+f(n)-K<f(n)$ is exactly the base test.
+
+For every fixed $\eta>0$, the even integer immediately above $2^{\eta m}$ passes both tests for sufficiently large $m$. Indeed $f(n)$ there dominates $m$ and uses a vanishing share of $n$. Thus the first successful $n$ is $2^{o(m)}$. The whole scan and construction cost polynomial time in that size and $m$. A polynomial algorithm for the prescribed quota would violate ETH. This is a conditional time lower bound. The scan itself need not be a polynomial reduction.
+
+\chap{7 \quad SCARCE TWO-TIER HOUSES}{When two thirds can be reached}
+\lead{Theorem 5.} There are $H<n$ objects. Every voter accepts all of them in at most two tiers. For fixed rational $0<c<2/3$ the decision is NP-complete. For $c\ge2/3$ it is polynomial.
+
+Call top edges good, taking a single tier as good. Write $d=n-H$ and $r(S)$ for the maximum number of voters of $S$ simultaneously assignable along good edges. Let $r$ be the full rank. A basis is a set $B$ of $r$ voters so assignable. Then
+\eqn{b=\min\left\{H,\ d+\min_{\substack{B\ \mathrm{basis},\ S\cap B=\emptyset\\ |S|=H-r}} r(S)\right\}.}
+First fill all objects, which can only help. With second-tier recipients $T$, the score is exactly $\min(H,d+r(T))$. Match as many of $T$ as possible to good objects and use any remaining capacity for singles. Extend the good recipients to a basis by augmenting along good edges. If $g$ voters held good objects, at most $r-g$ of the $H-g$ members of $T$ enter the basis. Thus at least $H-r$ remain outside it. Keep any $H-r$ of those as $S$ and assign the leftover objects to them. Then $r(S)\le r(T)$ and the number of singles stays fixed, so the score cannot rise. This argument allows displacement. For example with good sets $\{a\},\{a\},\{a\},\{b\}$ and objects $a,b,c$ held in order by the first three, any basis must bring in voter 4. Conversely every displayed $B,S$ is realizable since no leftover object can be good for a voter outside a basis.
+
+Thus $b\le\min(H,n-r,d+r)$, whose three entries sum to $2n$. Reaching $2n/3$ requires $n=3r,H=2r$. Then it is equivalent to every $r$-set being a basis. Indeed the formula requires every $r$-set disjoint from a basis to be a basis. Outside one fixed basis there are $2r$ voters, enough to choose an intermediate $r$-set avoiding any prescribed $r$-set. Apply the property twice.
+
+Keep the $r$ objects used by a maximum good matching. They can serve every basis. Compare that maximum matching to a good matching of the proposed basis. Their symmetric difference has cycles and even paths, since an odd path augments one of the matchings. Switching the paths with object endpoints restores the kept objects without changing the served voters. By Hall's theorem against every $r$-set, each nonempty set $T$ of kept objects needs at least $n-r+|T|$ neighbors. Indeed up to $n-r$ neighbors may be omitted. Minimize $|N(T)|-|T|$ by forcing each object in turn into $T$. Use unit arcs from source to objects and voters to sink, with capacity $n+r+1$ on object-to-neighbor arcs and the forced source arc. For fixed source-side objects $T$, the least cut costs $r-|T|+|N(T)|$. Thus $r$ minimum cuts suffice. At equality answer no exactly when the size conditions and all the neighborhood tests hold.
+
+\sub{Why padding needs care}
+Take two groups of three voters, with one common favorite per group, distinct between groups, and four objects in all. Rank everything else second. In isolation with two objects each group forces two gains. Together one can give both second-tier assignments to voters from the same group. Their good rank is one. The formula gives $b=3$, since every nonempty second-tier set has positive rank. Thus two separately counted contributions of two would overstate the joint minimum.
+
+For scarce houses, ACC Theorem 5.9(2) includes equality in the hardness range and Corollary 5.12 includes it in the polynomial range. Theorem 5.11(3)'s guarantee permits exactly two thirds to gain when $3\mid n$. Our rank test decides whether one fewer is attainable. The following reduction supplies a separate proof below the endpoint.
+
+\chap{7 \quad SCARCE TWO-TIER HOUSES \enspace / \enspace CONTINUED}{Hardness below equality}
+Take reduced $c=p/q\in[1/2,2/3)$. Start with CLIQUE, target between four and the initial vertex count. Add isolates to give a surplus of at least two vertices over the target. Join a large clique of universal vertices and raise the target by that many to $k$. Add fewer than $q-p$ isolates for divisibility below. These operations preserve the answer. With $v$ vertices and $e$ edges put
+\eqn{s=\binom{k}{2},\quad r_0=s-k-1,\quad r=r_0+v,\quad n=qr/(q-p),\quad H=r+s.}
+Make $r$ divisible by $q-p$ via the last isolates. Then $n\ge2r>H$ and $cn=n-r=d+s$. Require $cn\le H$ and $n-e\ge v$. A sufficiently large constant times the initial size plus $q$ for the join suffices. Indeed $v-k$ is bounded by that initial size plus $q$, $e\le\binom v2$ and $2\le n/r<3$ is fixed. As the join grows, $r/s$ and $\binom v2/s$ approach one. Both tests thus have positive quadratic margins. One can double the join size, redoing the congruence, until both inequalities hold.
+
+Use $v$ vertex objects, $r_0$ common objects and $s$ extra objects. Each edge voter ranks the common objects and its endpoints good. All $n-e$ other voters rank all vertex and common objects good. The remaining entries are second. Rank is exactly $r$ because $v$ of the latter voters suffice for the vertex objects and any $r_0$ others can take the common ones. No extra object is good.
+
+By the formula we need a dependent $s$-set outside a basis. A clique gives its $s$ edge voters with only $r_0+k=s-1$ neighbors. Outside them a basis remains since $n-s\ge r$ and all $n-e$ universal voters remain. Conversely a deficient subset of any dependent $s$-set cannot contain a universal voter since $r>s$. Its $y$ edges on $h$ endpoints satisfy
+\eqn{s-k+h\le y\le\min\left(s,\binom h2\right).}
+Indeed deficiency says $y>r_0+h$. Thus $2\le h\le k$. Strict increase of $\binom h2-h$ for integer $h\ge2$ forces $h=k$ and $y=s$, giving a clique.
+
+For $0<c=p/q<1/2$ use the half construction, making $r$ divisible by $p$ instead. Its quota is $r$. Add $qr/p-2r$ private voter-object pairs, with only their private edges good among all new edges. Every basis must include the new voters. Thus $d$, $H-r$ and the minimum rank in the formula are unchanged. The old cap $H$ already exceeded or equaled the quota, so this preserves the decision and proves Theorem 5.
+
+\sub{Limits and checks}
+The constants in the gap theorem are existential. The reductions are polynomial for each fixed fraction. The denominator and numerator are constants in the padding, even though the test $qb<pn$ itself works in polynomial time for binary integers. No hardness width uniform in $c$ is claimed. We do not settle the optimal polynomial approximation factor. The small-quota algorithm requires strict house lists. The scarce equality test uses complete lists, two tiers and $H<n$.
+
+The proofs are mathematical. The accompanying program finds $b=6,7$ on the 14-voter marriage examples for $\neg x$ and for $x$ together with $\neg x$, respectively. It tests 3,177 local group profiles, checks the small mixed games and compares the house algorithms with enumeration. These finite checks do not certify the reductions or the ETH assumption.
+
+The proofs, programs and text were produced with heavy use of AI systems. An independent AI review re-derived the proofs and wrote separate checks. A second AI review re-derived and tested the exchange in Section~7. No human expert or journal has reviewed this work.
+
+\chap{8 \quad THE UPPER BOUND FROM [3]}{A certificate for roommates}
+For completeness we recall the sharp bound used in Section 1. It suffices to find a matching and a set $L$ of at least $\lceil n/3\rceil$ voters such that the gain on any edge is at most its number of ends outside $L$. Summing gives $\lfloor2n/3\rfloor$. The certificate takes quadratic time to check.
+
+For one voter use $L$ equal to the whole set. Now suppose $n\ge2$ with strict complete lists. Maintain disjoint stars, each with a center and one or two leaves. Other vertices are free. Initially there are no stars. For every leaf $x$ require that anyone it prefers to its center is another center whose leaves all outrank $x$ there. With $r$ centers and $h$ leaves, stop at $3r\ge n$. Match each center to one leaf and take the selected leaves as $L$. If one gains, its partner is a center that does not gain. This suffices.
+
+\lead{Growth.} While $3r<n$, each noncenter $x$ has a favorite other noncenter $f(x)$. Its reference is its center if held, else $f(x)$. It is willing at centers preferred to its reference. While possible, send a free voter to its favorite center among those where it is willing and preferred to the worst leaf, adding a second leaf or replacing the worse of two. The worst held rank can only improve, so refusals persist. Each new leaf prefers only centers that refused it. Now every center ranks all its leaves above everyone willing there.
+
+If a free $x$ points via $f$ to a free voter or one of two leaves, promote that target to a center with leaf $x$, detaching it if necessary. The invariant holds by the refusals, and $r+h$ grows. Otherwise all free voters point to sole leaves. With $s$ such leaves, $h=2r-s$, so there are $n-3r+s>s$ free voters. Two, say $p,q$, point to the same $y$.
+
+\lead{Repair.} Set $y$ aside, freezing centers and $f$. Fill its vacancy with that center's favorite willing noncenter other than $y$. If none exists retire the vacant center. If a free voter or one of two leaves moves, stop. Otherwise repeat at the new vacancy. Each move strictly improves one reference. Willing sets shrink, so the refusal property persists at every occupied center and the process ends. Promote $y$ with those of $p,q$ still free. At most one moved. Old leaves prefer their current centers to every old noncenter, and nobody still held wanted a retired center. New leaves get their favorite old noncenter. Refusals therefore restore the invariant.
+
+Retirement preserves $r$ and adds one leaf. Otherwise $r$ increases and $h$ rises by one or two. Preparation never decreases $r+h$. Thus at most $n$ rounds suffice. Free applicants scan forward in preparation, starting at the top for a displaced initial leaf. In repair each center scans forward since skipped voters stay unwilling and departing voters move up. Each round takes quadratic time. With inverse ranks the algorithm takes $O(n^3)$ time and $O(n^2)$ space.
+
+Break ties and put unacceptable partners last, then delete unacceptable pairs. Every original strict gain would still count before deletion, so the edge inequality persists. This finishes the proof of the certificate. Section 1 gives the matching lower examples.
+
+\sub{References}
+{\fontsize{8.5}{9.6}\selectfont\setlength{\parskip}{1.5pt}
+\refitem{1}{A. Thakur. Combining social choice and matching theory to understand institutional stability. SIOE, 2021.}
+\refitem{2}{H. Aziz, G. Cs\'aji and \'A. Cseh. Computational complexity of $k$-stable matchings. ACM TEAC 13(1), article 5, 2025. \url{https://doi.org/10.1145/3708507}}
+\refitem{3}{dIHlHIb. A sharp two-thirds bound for $k$-stable roommate matchings. Research draft, 2026.}
+\refitem{4}{dIHlHIb. Roommate matchings at the exact two-thirds threshold. Research draft, 2026.}
+\refitem{5}{U. Feige. A threshold of $\ln n$ for approximating set cover. JACM 45, 634--652, 1998. April 1998 version.}
+\refitem{6}{L. Trevisan. PCP and hardness of approximation. Lecture 3, Section 2, 2006.}
+\refitem{7}{J. Edmonds. Maximum matching and a polyhedron with 0,1-vertices. J. Res. NBS B 69, 125--130, 1965.}
+\refitem{8}{M. Gr\"otschel, L. Lov\'asz and A. Schrijver. Geometric Algorithms and Combinatorial Optimization. Springer, 1988.}
+\refitem{9}{R. Impagliazzo, R. Paturi and F. Zane. Which problems have strongly exponential complexity? JCSS 63, 512--530, 2001.}
+}
+\end{document}
