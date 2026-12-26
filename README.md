@@ -67,7 +67,11 @@ The PDF was built from the supplied source with pdfLaTeX and Latin Modern. Code 
 
 ## Lean 4.19.0
 
-No NP-hardness statement, no polynomial running time and no row of the classification table is proved in Lean. The Lean proofs cover the §4 house incidence reduction in both directions given a conflict graph, exact quota arithmetic, and the §5 factor-two rounding inequality with tight examples in all three models. They use arbitrary finite rational lotteries and integer units for voter weights. The LP, the existence guarantees and the marriage and roommate hardness gadgets are also outside.
+Theorem 1, the classification in the table above, is **not** proved in Lean. No NP-hardness statement, no polynomial running time and no row of the table is proved there. The LP, the existence guarantees, and the marriage and roommate reductions as a whole are also outside. Lean neither derives the local hypotheses below from preference lists nor assembles the global matchings.
+
+* **Houses and rounding.** The Lean proofs cover the §4 house incidence reduction in both directions given a conflict graph, the private fallbacks given a strict completion of the lists, exact quota arithmetic, and the §5 factor-two rounding inequality with tight examples in all three models. They use arbitrary finite rational lotteries and integer units for voter weights.
+* **Marriage, local steps.** Lean proves that the substitution for negative occurrences preserves the number of false clauses. In a contracted model of the clause paths it proves the exact worst surplus under a shared budget of terminal pairs. It also proves the baseline on one path, the balance equations at a source and the counting bound behind the linear gap.
+* **Roommates, local steps.** Lean proves the charging bound under explicit capacity conditions, and the group lemma with five or six gains for threshold profiles, both sharp in that model. It also proves the helper order tests and the selection of disjoint false clauses.
 
 Run `sh check.sh` with the pinned toolchain. Only core and Std are needed. See [STATUS.md](STATUS.md) for the statements and limits.
 
